@@ -1,0 +1,18 @@
+# Service = core API group -> target has only `version: v1`, no `group`.
+- op: replace
+  path: /spec/type
+  value: NodePort
+# copy a value from one path to another (targetPort 8080 -> port 80 copied over it)
+- op: copy
+  from: /spec/ports/0/port
+  path: /spec/ports/0/targetPort
+- op: add
+  path: /spec/ports/0/nodePort
+  value: 30080
+# add a second port at the end of the list
+- op: add
+  path: /spec/ports/-
+  value:
+    name: metrics
+    port: 9113
+    targetPort: 9113

@@ -1,0 +1,94 @@
+# JSON 6902 patch cheat sheet. Render with: kubectl kustomize .
+#
+# Rules to remember:
+# - `target` (WHERE) always lives here, in kustomization.yaml.
+# - The patch (WHAT) is either inline (`patch: |-`) or in a file (`path:`), never both.
+# - A file given with `path:` contains ONLY the list of operations.
+# - target uses group + version separately: Deployment = group: apps, version: v1.
+#   Core objects (Service, ConfigMap, Pod...) have no group: just version: v1.
+# - Operations run in order, top to bottom: after a `remove`, the indexes shift.
+# - Path escaping: `/` in a key becomes `~1`, `~` becomes `~0`.
+# - `-` at the end of a list path = append.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - resources.yaml
+
+patches:
+  # --- 1. Inline patch, target by name: the common ops ---------------------
+  - target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: api-deployment
+    patch: |-
+      # test: the whole patch fails if this is false (safety guard before removing by index)
+      - op: test
+        path: /spec/template/spec/containers/1/name
+        value: memcached
+      # remove a list item by index (0 = nginx, 1 = memcached)
+      - op: remove
+        path: /spec/template/spec/containers/1
+      # replace a scalar that already exists
+      - op: replace
+        path: /spec/replicas
+        value: 3
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: nginx:1.27
+      # append to a list with "-"
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value:
+          name: FEATURE_X
+          value: "true"
+      # insert at a given index (shifts the others down)
+      - op: add
+        path: /spec/template/spec/containers/0/env/0
+        value:
+          name: APP_ENV
+          value: dev
+      # add a whole new object (the parent must exist: containers/0 exists, resources doesn't)
+      - op: add
+        path: /spec/template/spec/containers/0/resources
+        value:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            memory: 128Mi
+      # metadata.annotations doesn't exist yet -> create the map first...
+      - op: add
+        path: /metadata/annotations
+        value: {}
+      # ...then add a key containing "/" (escaped as ~1)
+      - op: add
+        path: /metadata/annotations/example.com~1owner
+        value: team-api
+      # move = rename a key (remove + add in one op)
+      - op: move
+        from: /metadata/labels/legacy-team
+        path: /metadata/labels/team
+
+  # --- 2. Patch from a file, target by label selector (hits BOTH deployments)
+  - path: patches/backend-defaults.yaml
+    target:
+      kind: Deployment
+      labelSelector: tier=backend
+
+  # --- 3. Target by name regex -----------------------------------------------
+  - target:
+      kind: Deployment
+      name: ".*-deployment"
+    patch: |-
+      - op: add
+        path: /spec/template/spec/terminationGracePeriodSeconds
+        value: 15
+
+  # --- 4. Core object (no group), copy + replace -----------------------------
+  - path: patches/service.yaml
+    target:
+      version: v1
+      kind: Service
+      name: api-service

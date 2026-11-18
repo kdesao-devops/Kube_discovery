@@ -1,0 +1,14 @@
+# File used with `path:` -> only the operations, no apiVersion / kind / target.
+- op: add
+  path: /spec/revisionHistoryLimit
+  value: 5
+# add a pod-level securityContext (new object)
+- op: add
+  path: /spec/template/spec/securityContext
+  value:
+    runAsNonRoot: true
+    runAsUser: 1000
+# add a label to the pod template (the labels map already exists)
+- op: add
+  path: /spec/template/metadata/labels/tier
+  value: backend
