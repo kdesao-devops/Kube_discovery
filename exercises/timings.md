@@ -29,6 +29,7 @@
 | Day 22 | CKA Course | 5h | Course | Cluster install (kubeadm) |
 | Day 23 | CKA Course | 5h | Course | Helm + Kustomize |
 | Day 24 | CKA Course | 4h | Course | Troubleshooting |
+| Day 25 | CKA Course | 3h | Course | Lightning lab (77%, failed) |
 
 
 
