@@ -30,6 +30,7 @@
 | Day 23 | CKA Course | 5h | Course | Helm + Kustomize |
 | Day 24 | CKA Course | 4h | Course | Troubleshooting |
 | Day 25 | CKA Course | 3h | Course | Lightning lab (77%, failed) |
+| Day 26 | CKA Mock exam 1 | 3h | Solo | 69% (pass 74%): lost Q1, Q9, Q10, Q12 |
 
 
 
