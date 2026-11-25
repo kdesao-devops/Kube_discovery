@@ -1,0 +1,16 @@
+# Q7 — NodePort service; nodePort must be added by hand (expose has no flag for it)
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: hr-web-app
+  name: hr-web-app-service
+spec:
+  ports:
+  - port: 8080
+    protocol: TCP
+    targetPort: 8080
+    nodePort: 30082
+  selector:
+    app: hr-web-app
+  type: NodePort
