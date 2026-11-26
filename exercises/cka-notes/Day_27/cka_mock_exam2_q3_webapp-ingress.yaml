@@ -1,0 +1,19 @@
+# Q3 — Ingress (nginx IngressClass, host-based)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: webapp-ingress
+  namespace: ingress-ns
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: kodekloud-ingress.app
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: webapp-svc
+            port:
+              number: 80

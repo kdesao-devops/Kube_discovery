@@ -1,0 +1,22 @@
+# Q8 — HPA on memory (partial credit)
+# Provided /root/webapp-hpa.yaml was a trap: wrong name (webapp-hpa), wrong target (kkapp-deploy), no metrics
+# k autoscale only does CPU (--cpu-percent): memory needs YAML
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: backend-hpa
+  namespace: backend
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: backend-deployment
+  minReplicas: 3
+  maxReplicas: 15
+  metrics:
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization                # % of requests (AverageValue = absolute, e.g. 500Mi)
+        averageUtilization: 65

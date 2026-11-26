@@ -1,0 +1,13 @@
+# Q7 — Static pod on node01
+# Place this file ON node01 (ssh node01) in /etc/kubernetes/manifests/ — no kubectl apply
+# Name is nginx-critical: the kubelet adds the node suffix -> mirror pod nginx-critical-node01
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-critical
+  namespace: default
+spec:
+  restartPolicy: Always                  # default, restarts on failure
+  containers:
+  - name: nginx-critical
+    image: nginx

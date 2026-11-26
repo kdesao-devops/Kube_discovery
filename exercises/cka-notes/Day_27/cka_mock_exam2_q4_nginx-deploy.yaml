@@ -1,0 +1,22 @@
+# Q4 — Deployment rolling update 1.16 -> 1.17
+# Task says "use kubectl apply": apply with 1.16, then change the image here and re-apply
+# (k set image works too, but leaves the file out of sync)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deploy
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate                  # default
+  selector:
+    matchLabels:
+      app: nginx-deploy
+  template:
+    metadata:
+      labels:
+        app: nginx-deploy
+    spec:
+      containers:
+      - name: nginx                      # k create deploy names the container after the image
+        image: nginx:1.17                # was nginx:1.16 on first apply

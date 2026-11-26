@@ -1,0 +1,14 @@
+# Q5 — CSR for user john (not done during the exam)
+# request = base64 -w0 /root/CKA/john.csr (one line). Apply with a heredoc to inline it:
+#   cat <<EOF | k apply -f -  ...  request: $(base64 -w0 /root/CKA/john.csr)
+apiVersion: certificates.k8s.io/v1
+kind: CertificateSigningRequest
+metadata:
+  name: john-developer                   # object name; the user name comes from CN=john
+spec:
+  signerName: kubernetes.io/kube-apiserver-client   # required in v1
+  request: <base64 -w0 /root/CKA/john.csr>
+  usages:
+  - digital signature
+  - key encipherment
+  - client auth

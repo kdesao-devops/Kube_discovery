@@ -1,0 +1,30 @@
+# Q6 — Pod + ClusterIP Service, generated with:
+#   k run nginx-resolver --image=nginx --port=80 --expose --dry-run=client -o yaml
+# DNS checks (busybox:1.28, nslookup works in this version):
+#   k run test --image=busybox:1.28 --rm -it --restart=Never -- nslookup nginx-resolver-service > /root/CKA/nginx.svc
+#   k get pod nginx-resolver -o wide     # pod IP
+#   k run test --image=busybox:1.28 --rm -it --restart=Never -- nslookup <pod-ip> > /root/CKA/nginx.pod
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-resolver-service           # --expose names it nginx-resolver: rename
+spec:
+  type: ClusterIP
+  selector:
+    run: nginx-resolver
+  ports:
+  - port: 80
+    targetPort: 80
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-resolver
+  labels:
+    run: nginx-resolver
+spec:
+  containers:
+  - name: nginx-resolver
+    image: nginx
+    ports:
+    - containerPort: 80

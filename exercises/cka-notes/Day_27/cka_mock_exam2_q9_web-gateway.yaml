@@ -1,0 +1,18 @@
+# Q9 — Gateway API: HTTPS listener with TLS termination (not done during the exam)
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: web-gateway
+  namespace: cka5673
+spec:
+  gatewayClassName: nginx
+  listeners:
+  - name: https                          # any unique name; the http listener can stay
+    protocol: HTTPS
+    port: 443
+    hostname: kodekloud.com
+    tls:
+      mode: Terminate                    # default
+      certificateRefs:
+      - kind: Secret                     # default
+        name: kodekloud-tls

@@ -1,0 +1,43 @@
+# Q2 — Deployment with sidecar log-agent sharing an emptyDir
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logging-deployment
+  namespace: logging-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logging-deployment            # must match template labels
+  template:
+    metadata:
+      labels:
+        app: logging-deployment
+    spec:
+      containers:
+      - name: app-container
+        image: busybox
+        command: ["sh", "-c"]
+        args:
+        - |
+          mkdir -p /var/log/app
+          while true; do
+            echo "Log entry" >> /var/log/app/app.log
+            sleep 5
+          done
+        volumeMounts:
+        - name: log-volume
+          mountPath: /var/log/app
+      - name: log-agent
+        image: busybox
+        command: ["sh", "-c"]
+        args:
+        - |
+          touch /var/log/app/app.log
+          tail -f /var/log/app/app.log
+        volumeMounts:
+        - name: log-volume
+          mountPath: /var/log/app
+      volumes:
+      - name: log-volume
+        emptyDir: {}
