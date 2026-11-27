@@ -1,0 +1,8 @@
+# Q3 — StorageClass
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: rancher-sc
+provisioner: rancher.io/local-path
+allowVolumeExpansion: true
+volumeBindingMode: WaitForFirstConsumer

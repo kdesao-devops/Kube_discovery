@@ -1,0 +1,15 @@
+# Q6 — Allow ingress from all sources to np-test-1 on 80 (default-deny kept)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ingress-to-nptest
+spec:
+  podSelector:
+    matchLabels:
+      run: np-test-1                     # check with k get pod np-test-1 --show-labels
+  policyTypes:
+  - Ingress
+  ingress:
+  - ports:                               # no "from" = all sources (my empty "- from:" also worked)
+    - protocol: TCP
+      port: 80

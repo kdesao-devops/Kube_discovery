@@ -1,0 +1,15 @@
+# Q8 — PVC fixed to match PV app-pv (RWX -> RWO); PV not modified
+# PVC spec is immutable: k edit fails -> k replace --force --grace-period 0 -f /tmp/kubectl-edit-*.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-pvc
+  namespace: storage-ns
+spec:
+  accessModes:
+  - ReadWriteOnce                        # was ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: ""                   # static binding, no StorageClass
+  volumeMode: Filesystem

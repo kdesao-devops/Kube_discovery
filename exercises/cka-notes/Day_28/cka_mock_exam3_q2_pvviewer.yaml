@@ -1,0 +1,15 @@
+# Q2 — SA + ClusterRole/Binding + pod (partial credit: CR/CRB were missing)
+# k create serviceaccount pvviewer
+# k create clusterrole pvviewer-role --resource=persistentvolumes --verb=list
+# k create clusterrolebinding pvviewer-role-binding --clusterrole=pvviewer-role --serviceaccount=default:pvviewer
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: pvviewer
+  name: pvviewer
+spec:
+  serviceAccountName: pvviewer           # under spec, not under containers
+  containers:
+  - image: redis
+    name: pvviewer
