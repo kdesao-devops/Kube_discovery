@@ -32,6 +32,7 @@
 | Day 25 | Lightning lab | 3h | Solo | Lightning lab (77%, failed) |
 | Day 26 | CKA Mock exam 1 | 3h | Solo | 69% (pass 74%) |
 | Day 27 | CKA Mock exam 2 | 3h | Solo | 75% (pass 74%) |
+| Day 28 | CKA Mock exam 3 | 3h | Solo | 79% (pass 74%) |
 
 
 
