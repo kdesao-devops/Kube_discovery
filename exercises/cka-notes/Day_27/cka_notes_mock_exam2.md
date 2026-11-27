@@ -55,7 +55,7 @@ curl -s http://kodekloud-ingress.app/
 
 ## Q4 — Rolling update
 
-Task says **use `kubectl apply`** to create *and* update.
+Task says **use** `kubectl apply` to create *and* update.
 
 ```bash
 k create deploy nginx-deploy --image nginx:1.16 $do > deploy2.yaml
@@ -163,11 +163,11 @@ k get netpol -n backend                      # net-policy-3 only; never apply th
 
 ## To review
 
-- [ ] Redo Q5 from memory: CSR heredoc (`base64 -w0`, `signerName`, `usages`) → approve → role/rolebinding → `auth can-i --as`
+- [x] Redo Q5 from memory: CSR heredoc (`base64 -w0`, `signerName`, `usages`) → approve → role/rolebinding → `auth can-i --as`
 - [ ] Redo Q9 from memory: Gateway HTTPS listener with `tls.certificateRefs`
-- [ ] HPA memory in YAML (`autoscaling/v2`, `type: Utilization`); clean up leftover HPAs
+- [x] HPA memory in YAML (`autoscaling/v2`, `type: Utilization`); clean up leftover HPAs
 - [ ] Static pod: `metadata.name` without the node suffix, file on the node in `staticPodPath`
-- [ ] nslookup in one line: `k run --rm -it --restart=Never -- nslookup ... > file`
-- [ ] Helm: release name (NAME) vs chart (CHART); `uninstall -n`
-- [ ] `k logs -c <container>` for multi-container pods
+- [x] nslookup in one line: `k run --rm -it --restart=Never -- nslookup ... > file`
+- [x] Helm: release name (NAME) vs chart (CHART); `uninstall -n`
+- [x] `k logs -c <container>` for multi-container pods
 - [ ] NetworkPolicy: read all files, apply only one

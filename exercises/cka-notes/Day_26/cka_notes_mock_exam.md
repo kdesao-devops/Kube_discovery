@@ -150,9 +150,9 @@ helm ls -n kk-ns                                             # CHART column = po
 
 ## To review
 
-- [ ] Redo Q1 from memory: Downward API (`fieldRef spec.nodeName`) + `emptyDir` shared by 2 containers
-- [ ] Redo Q9 from memory: HPA v2 with `behavior.scaleDown.stabilizationWindowSeconds`
+- [x] Redo Q1 from memory: Downward API (`fieldRef spec.nodeName`) + `emptyDir` shared by 2 containers
+- [x] Redo Q9 from memory: HPA v2 with `behavior.scaleDown.stabilizationWindowSeconds`
 - [ ] Redo Q10 from memory: VPA (`targetRef`, `updatePolicy.updateMode`)
 - [ ] Redo Q12: `helm repo update` → `search -l` → `upgrade --version`
-- [ ] Copy-paste names/namespaces from the question, verify with `k get <res> -A`
-- [ ] Session start: `export PROMPT_COMMAND='history -a'` to keep history after a reload
+- [x] Copy-paste names/namespaces from the question, verify with `k get <res> -A`
+- [x] Session start: `export PROMPT_COMMAND='history -a'` to keep history after a reload
