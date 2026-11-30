@@ -229,7 +229,7 @@ See [Network policy file](exercises/cka-notes/Day_17/NetworkPolicy.yaml)
 
 ## To review
 
-- [ ] Redo the RBAC lab without notes: role + rolebinding in a namespace, then `auth can-i --as`
+- [x] Redo the RBAC lab without notes: role + rolebinding in a namespace, then `auth can-i --as`
 - [ ] Write a Role by hand with two rules (core group + `apps`) and `resourceNames`
 - [ ] ClusterRole + RoleBinding vs ClusterRoleBinding: test the scope of each
 - [ ] Service account: token, `serviceAccountName`, disable automount + projected volume

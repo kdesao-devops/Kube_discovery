@@ -33,6 +33,7 @@
 | Day 26 | CKA Mock exam 1 | 3h | Solo | 69% (pass 74%) |
 | Day 27 | CKA Mock exam 2 | 3h | Solo | 75% (pass 74%) |
 | Day 28 | CKA Mock exam 3 | 3h | Solo | 79% (pass 74%) |
+| Day 29 | CKA lightning + Mock exam 1 | 3h | Solo | 100% (pass 74%) + 96% (pass 74%)|
 
 
 
