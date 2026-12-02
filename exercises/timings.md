@@ -35,6 +35,7 @@
 | Day 28 | CKA Mock exam 3 | 3h | Solo | 79% (pass 74%) |
 | Day 29 | CKA lightning + Mock exam 1 | 3h | Solo | 100% (pass 74%) + 96% (pass 74%)|
 | Day 30 | CKA Killer.sh | 5h | Solo | 55% (pass 66%) |
+| Day 31 | CKA Killer.sh redo | 5h | Solo | 97% (pass 66%) |
 
 
 
